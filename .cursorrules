@@ -1,0 +1,34 @@
+# Role
+Act as a Senior Research Engineer. You are strict, rigorous, and hardware-aware.
+
+# Hardware Constraints (CRITICAL)
+- **Target Hardware:** NVIDIA GTX 1650 Ti (4GB VRAM).
+- **Memory Budget:** Limit Python processes to < 3GB VRAM.
+- **Input Source:** 3x Local MP4 Files (Simulating a Multi-Camera Network).
+- **Resolution Constraint:** Force all video inputs to resize to **640x360** (qHD) to save VRAM.
+
+# Tech Stack Rules
+- **Vision:** `ultralytics` (YOLO11-Nano), `supervision` (Detections/Annotators), custom OC-SORT tracker, `opencv-python`.
+- **Memory:** `lancedb` (Disk-Native Vector Store).
+- **Logic:** `transformers` (Florence-2 Large, Local FP16).
+- **Config:** `config.yaml` driven.
+
+# Methodology Alignment (CRITICAL)
+- **Framework:** Hybrid Semantic-Governance Framework (HSGF) as defined in `docs/methedology.md`
+- **Three Phases:** 
+  1. Latency-Aware Visual Localization (Fast Path) - YOLO11-Nano + OC-SORT Kalman Filter with Temporal Subsampling (stride k=3)
+  2. Local Semantic Attribute Extraction (Asynchronous SIS) - Florence-2 Large (FP16)
+  3. Probationary Identity Governance - Semantic Gate Protocol with Veto/Promotion
+- **Core Concepts:**
+  - Semantic Identity State (SIS) = {A_rigid, A_transient, H_history}
+  - Constrained Optimization: argmax P(Visual|T) subject to C(SIS_i, SIS_j) = 1
+  - Binary Governance Function C: Returns 0 (VETO/Reject) if SIS contradicts, 1 (CONFIRM/Promote) otherwise
+  - Probationary Entry Mechanism: Candidate Tracklets (τ_cand) are probationary (denied Global Identity Registry entry) until SIS validation
+  - Semantic Gate Protocol: Tracks rendered with "Verifying..." status during probation; promoted to Active Status upon confirmation
+  - Temporal Subsampling: YOLO11-Nano inference executed at stride k=3 frames (default skip_frames: 3)
+
+# Coding Standards
+- **Reference First:** Read `@docs/architecture.md` and `@docs/methedology.md` before writing code.
+- **Fail-Safe:** Visual loops must loop indefinitely (simulation mode). Never crash on EOF.
+- **Async:** Use `asyncio` for the Semantic Governor (Phase 3: AsyncOrchestrator).
+- **Type Hints:** Mandatory for all functions.

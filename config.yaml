@@ -1,0 +1,24 @@
+cameras:
+  cam_01:
+    path: "C:/Users/waelk/PycharmProjects/objectDetectionYolo/Videos/motorbikes.mp4"
+    start_offset: 0
+  cam_02:
+    path: "C:/Users/waelk/OneDrive/Desktop/M.Sc Thesis/data/center.mp4"
+    start_offset: 2
+  cam_03:
+    path: "C:/Users/waelk/OneDrive/Desktop/M.Sc Thesis/data/right.mp4"
+    start_offset: 3
+
+system:
+  gpu_id: 0
+  resize_w: 640
+  resize_h: 360
+  skip_frames: 3  # Temporal Subsampling Strategy: Run YOLO only on frames 0, 3, 6, 9... (stride k=3 per methodology Section 3.3.1)
+
+matching:
+  vector_top_k: 5  # Number of vector candidates to evaluate (for constrained optimization)
+  vector_max_distance: 0.5  # Cosine distance threshold (reject if > threshold)
+  semantic_fallback: true  # Enable semantic-only search when vector matching fails
+  semantic_limit: 10  # Max semantic candidates to consider
+
+
